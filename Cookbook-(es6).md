@@ -190,7 +190,7 @@ alert(JSON.stringify(clone));
 alert(clone === some); // false
 ```
 
-## Uninformed search / Blind search / Brute-Force Search
+## Uninformed search / Blind search / Brute-Force Search algorithms
 [EN](https://en.wikiversity.org/wiki/Search_techniques#Uninformed_search), [RU](https://ru.wikipedia.org/wiki/Неинформированный_метод_поиска)
 ### Breadth-first search (BFS)
 ```js
