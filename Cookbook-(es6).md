@@ -189,3 +189,109 @@ var clone = copy(some, true);
 alert(JSON.stringify(clone));
 alert(clone === some); // false
 ```
+
+## Uninformed search / Blind search / Brute-Force Search
+[EN](https://en.wikiversity.org/wiki/Search_techniques#Uninformed_search), [RU](https://ru.wikipedia.org/wiki/Неинформированный_метод_поиска)
+### Breadth-first search (BFS)
+```js
+new RecursiveIterator(root, 1);
+```
+See options [`bypassMode`](https://github.com/nervgh/recursive-iterator/wiki/Options#tree-traverse-methods-bypassmode).
+
+### Depth-First Search (DFS)
+```js
+new RecursiveIterator(root, 0);
+// or new RecursiveIterator(root);
+```
+See options [`bypassMode`](https://github.com/nervgh/recursive-iterator/wiki/Options#tree-traverse-methods-bypassmode).
+
+### Depth-limited search (DLS)
+```js
+new RecursiveIterator(root, 0, false, /* limit */);
+```
+See options [`maxDeep`](https://github.com/nervgh/recursive-iterator/wiki/Options#max-deep-maxdeep).
+
+### Uniform-Cost Search (UCS)
+```js
+// sample of node
+export default class Node {
+    /**
+     * @param {Number} cost
+     * @param {Array<Node>} [children]
+     */
+    constructor(cost = 0, children = []) {
+        this.cost = cost;
+        this.children = children;
+    }
+}
+```
+```js
+import RecursiveIterator from 'your_path';
+
+export default class UniformCostSearch extends RecursiveIterator {
+    /**
+     * @param {Object|Array} root
+     * @param {Boolean} [ignoreCircular=false]
+     * @param {Number} [maxDeep=100]
+     */
+    constructor(root, ignoreCircular, maxDeep) {
+        super(root, 0, ignoreCircular, maxDeep);
+    }
+    /**
+     * Returns states of child nodes
+     * @param {Object} node
+     * @param {Array} path
+     * @param {Number} deep
+     * @returns {Array<Object>}
+     */
+    getStatesOfChildNodes(node, path, deep) {
+        return node.children
+            .map((child, key) =>
+                this.getState(node, child, key, path.concat(child.cost), deep + 1))
+            .sort((a, b) =>
+                a.node.cost - b.node.cost);
+    }
+}
+```
+```js
+// usage
+import UniformCostSearch from './UniformCostSearch';
+import Node from  './Node';
+
+var root = new Node(0, [
+    new Node(2, [
+        new Node(8), new Node(4)
+    ]),
+    new Node(1, [
+        new Node(12, [
+            new Node(4)
+        ]),
+        new Node(9, [
+            new Node(7, [
+                new Node(6)
+            ]),
+            new Node(5, [
+                new Node(10)
+            ])
+        ])
+    ]),
+    new Node(3)
+]);
+
+for(var {node, path} of new UniformCostSearch(root)) {
+    console.log(node, path.join('.'));
+}
+
+// Node {cost: 1, children: Array[2]} "1"
+// Node {cost: 9, children: Array[2]} "1.9"
+// Node {cost: 5, children: Array[1]} "1.9.5"
+// Node {cost: 10, children: Array[0]} "1.9.5.10"
+// Node {cost: 7, children: Array[1]} "1.9.7"
+// Node {cost: 6, children: Array[0]} "1.9.7.6"
+// Node {cost: 12, children: Array[1]} "1.12"
+// Node {cost: 4, children: Array[0]} "1.12.4"
+// Node {cost: 2, children: Array[2]} "2"
+// Node {cost: 4, children: Array[0]} "2.4"
+// Node {cost: 8, children: Array[0]} "2.8"
+// Node {cost: 3, children: Array[0]} "3"
+```
