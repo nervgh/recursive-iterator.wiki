@@ -191,7 +191,7 @@ alert(clone === some); // false
 ```
 
 ## Uninformed search algorithms
-[EN](https://en.wikiversity.org/wiki/Search_techniques#Uninformed_search), [RU](https://ru.wikipedia.org/wiki/Неинформированный_метод_поиска)
+Documentation [EN](https://en.wikiversity.org/wiki/Search_techniques#Uninformed_search), [RU](https://ru.wikipedia.org/wiki/Неинформированный_метод_поиска).
 ### Breadth-first search (BFS)
 ```js
 new RecursiveIterator(root, 1);
