@@ -48,19 +48,18 @@ class DomIterator extends RecursiveIterator {
      * @returns {Boolean}
      */
     isLeaf(any) {
-        if (!isObject(any)) return true;
-        return !any.children.length;
+        return super.isLeaf(any) && !any.children.length;
     }
     /**
-     * Returns descriptors of child nodes
+     * Returns states of child nodes
      * @param {Object} node
      * @param {Array} path
      * @param {Number} deep
      * @returns {Array<Object>}
      */
-    getChildNodes(node, path, deep) {
+    getStatesOfChildNodes(node, path, deep) {
         return Array.from(node.children).map((value) =>
-            this.getNode(node, value, value.tagName, path.concat(value.tagName), deep + 1)
+            this.getState(node, value, value.tagName, path.concat(value.tagName), deep + 1)
         );
     }
 }
