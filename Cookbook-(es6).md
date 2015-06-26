@@ -228,7 +228,7 @@ export default class Node {
 ```js
 import RecursiveIterator from 'your_path';
 
-export default class UniformCostSearch extends RecursiveIterator {
+export default class UniformCostIterator extends RecursiveIterator {
     /**
      * @param {Object|Array} root
      * @param {Boolean} [ignoreCircular=false]
@@ -255,7 +255,7 @@ export default class UniformCostSearch extends RecursiveIterator {
 ```
 ```js
 // usage
-import UniformCostSearch from './UniformCostSearch';
+import UniformCostIterator from './UniformCostIterator';
 import Node from  './Node';
 
 var root = new Node(0, [
@@ -278,7 +278,7 @@ var root = new Node(0, [
     new Node(3)
 ]);
 
-for(var {node, path} of new UniformCostSearch(root)) {
+for(var {node, path} of new UniformCostIterator(root)) {
     console.log(node, path.join('.'));
 }
 
