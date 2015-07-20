@@ -190,6 +190,45 @@ alert(JSON.stringify(clone));
 alert(clone === some); // false
 ```
 
+## To Query String
+```js
+let {RecursiveIterator, encodeURIComponent} = window;
+let {isArray, isObject} = angular; // (!) YOU MUST IMPLEMENT THESE FUNCTIONS
+
+/**
+ * Converts path to name
+ * @param {Array} path
+ * @returns {String}
+ */
+function toName(path) {
+    let array = path.map(part => `[${encodeURIComponent(part)}]`);
+    array[0] = path[0];
+    return array.join('');
+}
+
+
+/**
+ * @param {Object|Array} any
+ * @returns {String}
+ */
+export default function toQueryString(any) {
+    if (!isObject(any) && !isArray(any)) {
+        throw new TypeError('Argument must be object or array');
+    }
+
+    let stack = [];
+
+    for(let {node, path} of new RecursiveIterator(any)) {
+        if (isObject(node)) continue;
+        let name = toName(path);
+        let value = encodeURIComponent(node);
+        stack.push(`${name}=${value}`);
+    }
+
+    return stack.join('&');
+}
+```
+
 ## Uninformed search algorithms
 Documentation [EN](https://en.wikiversity.org/wiki/Search_techniques#Uninformed_search), [RU](https://ru.wikipedia.org/wiki/Неинформированный_метод_поиска).
 ### Breadth-first search (BFS)
