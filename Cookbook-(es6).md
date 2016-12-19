@@ -278,7 +278,7 @@ export default function(object) {
         }
     };
 
-    iterator.onStepInto = function(parent, node) {
+    iterator.onStepInto = function({parent, node}) {
         let type = getType(node);
         switch (type) {
             case 'Array':
